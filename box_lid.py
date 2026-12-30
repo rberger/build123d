@@ -22,7 +22,7 @@ with BuildPart() as box_bp:
         Box(BOX_L - 2 * WALL, BOX_W - 2 * WALL, BOX_H, align=(Align.CENTER, Align.CENTER, Align.MIN),
             mode=Mode.SUBTRACT)
     # Slot below the rim, running out through the open short end at -X.
-    with Locations((-WALL / 2 , 0, BOX_H - LID_T - 0.0)):
+    with Locations((-WALL / 2, 0, BOX_H - LID_T)):
         Box(BOX_L - WALL, SLOT_W, LID_T, align=(Align.CENTER, Align.CENTER, Align.MIN),
             mode=Mode.SUBTRACT)
 box = box_bp.part
