@@ -1,10 +1,12 @@
-# Hole-and-pin fit test. Fill in these notes after printing.
-# Filament:          
-# Preset:            
-# Nozzle:            
-# Layer height:      
-# Orientation:       plate flat (holes vertical), pin upright or flat (note which)
-# Calibration date:  
+# Fit test result, 2026-12-29
+# Filament: Bambu PLA Matte Charcoal | Preset: Matte | Nozzle 0.4 | Layer 0.20
+# Orientation: plate flat, holes vertical; pin printed upright
+# Calibration: Vision Encoder motion calibration 2026-12-28, Enhancement on
+# Results: 5.00 hole rejects pin (enters a little from both ends), 5.15 snug with slight
+#   friction, 5.30 and larger slide freely. Pin designed 5.00 printed 4.71 (bottom) to 4.78.
+#   Plate printed 59.995 x 30. Small round features print about 0.25 mm under.
+# Valid for these settings only. Re-test after changing filament, nozzle, or orientation.
+
 from build123d import *
 from ocp_vscode import show
 
@@ -14,12 +16,18 @@ PLATE_T = 6
 HOLE_DIAMETERS = [5.00, 5.15, 5.30, 5.45, 5.60]
 PIN_D = 5.0
 PIN_L = 20
-FIT_CLEARANCE = None  # to be filled in after the print
+FIT_CLEARANCE_FREE = 0.30  # mm, hole design dia minus pin design dia, slides freely
+FIT_CLEARANCE_SNUG = 0.15  # mm, slight friction
+
 LABEL_DEPTH = 0.4  # engraved text depth
 TOL = 0.01
 
 pitch = PLATE_L / len(HOLE_DIAMETERS)
 xs = [-PLATE_L / 2 + pitch * (i + 0.5) for i in range(len(HOLE_DIAMETERS))]
+
+def hole_diameter(pin_diameter, fit="free"):
+    """Design diameter for a printed hole that takes a printed pin of pin_diameter."""
+    return pin_diameter + (FIT_CLEARANCE_FREE if fit == "free" else FIT_CLEARANCE_SNUG)
 
 with BuildPart() as plate_bp:
     Box(PLATE_L, PLATE_W, PLATE_T)
